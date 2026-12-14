@@ -81,9 +81,12 @@ services:
     image: temporalio/ui:${TEMPORAL_UI_VERSION}
     networks:
       - temporal-network
+      - shared
     ports:
       - 8055:8080
 networks:
   temporal-network:
     driver: bridge
     name: temporal-network
+  shared:
+    external: true
